@@ -3,7 +3,22 @@ import Link from "next/link"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { MediaDownloader } from "@/components/media-downloader"
 
+function resolveMetadataBase(): URL {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    "https://youtube-downloadder.vercel.app/"
+
+  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`
+
+  try {
+    return new URL(withProtocol)
+  } catch {
+    return new URL("https://youtube-downloadder.vercel.app/")
+  }
+}
+
 export const metadata: Metadata = {
+  metadataBase: resolveMetadataBase(),
   title: "YouTube Video Downloader — Free MP4 & MP3 Download Online",
   description:
     "Download YouTube videos to MP4 and extract MP3 audio online for free. Fast video downloader supporting 720p, 360p, and high-bitrate audio links with zero clutter.",
@@ -35,7 +50,6 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://youtube-downloadder.vercel.app/"),
 }
 
 export default function Page() {
@@ -98,17 +112,65 @@ export default function Page() {
             </linearGradient>
           </defs>
 
-          <path d="M-160 700 C 220 460, 540 860, 920 540 C 1190 310, 1360 120, 1600 180" stroke="url(#fadeLineA)" strokeWidth="1.2" />
-          <path d="M-160 728 C 230 488, 550 888, 930 568 C 1200 338, 1370 148, 1600 208" stroke="url(#fadeLineA)" strokeWidth="1" opacity="0.85" />
-          <path d="M-160 756 C 240 516, 560 916, 940 596 C 1210 366, 1380 176, 1600 236" stroke="url(#fadeLineA)" strokeWidth="0.9" opacity="0.7" />
-          <path d="M-160 784 C 250 544, 570 944, 950 624 C 1220 394, 1390 204, 1600 264" stroke="url(#fadeLineA)" strokeWidth="0.8" opacity="0.55" />
-          <path d="M-160 812 C 260 572, 580 972, 960 652 C 1230 422, 1400 232, 1600 292" stroke="url(#fadeLineA)" strokeWidth="0.7" opacity="0.4" />
-          <path d="M-160 840 C 270 600, 590 1000, 970 680 C 1240 450, 1410 260, 1600 320" stroke="url(#fadeLineA)" strokeWidth="0.6" opacity="0.25" />
+          <path
+            d="M-160 700 C 220 460, 540 860, 920 540 C 1190 310, 1360 120, 1600 180"
+            stroke="url(#fadeLineA)"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M-160 728 C 230 488, 550 888, 930 568 C 1200 338, 1370 148, 1600 208"
+            stroke="url(#fadeLineA)"
+            strokeWidth="1"
+            opacity="0.85"
+          />
+          <path
+            d="M-160 756 C 240 516, 560 916, 940 596 C 1210 366, 1380 176, 1600 236"
+            stroke="url(#fadeLineA)"
+            strokeWidth="0.9"
+            opacity="0.7"
+          />
+          <path
+            d="M-160 784 C 250 544, 570 944, 950 624 C 1220 394, 1390 204, 1600 264"
+            stroke="url(#fadeLineA)"
+            strokeWidth="0.8"
+            opacity="0.55"
+          />
+          <path
+            d="M-160 812 C 260 572, 580 972, 960 652 C 1230 422, 1400 232, 1600 292"
+            stroke="url(#fadeLineA)"
+            strokeWidth="0.7"
+            opacity="0.4"
+          />
+          <path
+            d="M-160 840 C 270 600, 590 1000, 970 680 C 1240 450, 1410 260, 1600 320"
+            stroke="url(#fadeLineA)"
+            strokeWidth="0.6"
+            opacity="0.25"
+          />
 
-          <path d="M-180 220 C 200 40, 580 430, 1000 210 C 1260 80, 1420 -20, 1620 60" stroke="url(#fadeLineB)" strokeWidth="1.1" />
-          <path d="M-180 250 C 210 70, 590 460, 1010 240 C 1270 110, 1430 10, 1620 90" stroke="url(#fadeLineB)" strokeWidth="0.9" opacity="0.75" />
-          <path d="M-180 280 C 220 100, 600 490, 1020 270 C 1280 140, 1440 40, 1620 120" stroke="url(#fadeLineB)" strokeWidth="0.8" opacity="0.55" />
-          <path d="M-180 310 C 230 130, 610 520, 1030 300 C 1290 170, 1450 70, 1620 150" stroke="url(#fadeLineB)" strokeWidth="0.6" opacity="0.35" />
+          <path
+            d="M-180 220 C 200 40, 580 430, 1000 210 C 1260 80, 1420 -20, 1620 60"
+            stroke="url(#fadeLineB)"
+            strokeWidth="1.1"
+          />
+          <path
+            d="M-180 250 C 210 70, 590 460, 1010 240 C 1270 110, 1430 10, 1620 90"
+            stroke="url(#fadeLineB)"
+            strokeWidth="0.9"
+            opacity="0.75"
+          />
+          <path
+            d="M-180 280 C 220 100, 600 490, 1020 270 C 1280 140, 1440 40, 1620 120"
+            stroke="url(#fadeLineB)"
+            strokeWidth="0.8"
+            opacity="0.55"
+          />
+          <path
+            d="M-180 310 C 230 130, 610 520, 1030 300 C 1290 170, 1450 70, 1620 150"
+            stroke="url(#fadeLineB)"
+            strokeWidth="0.6"
+            opacity="0.35"
+          />
         </svg>
 
         <svg
@@ -118,10 +180,41 @@ export default function Page() {
           fill="none"
           preserveAspectRatio="xMidYMid slice"
         >
-          <line x1="-100" y1="920" x2="1540" y2="-20" stroke="url(#fadeLineA)" strokeWidth="0.7" opacity="0.5" />
-          <line x1="-100" y1="960" x2="1540" y2="20" stroke="url(#fadeLineA)" strokeWidth="0.5" strokeDasharray="4 10" opacity="0.35" />
-          <line x1="-100" y1="-40" x2="1540" y2="940" stroke="url(#fadeLineB)" strokeWidth="0.6" opacity="0.35" />
-          <path d="M-120 520 C 360 390, 980 610, 1560 370" stroke="url(#fadeLineA)" strokeWidth="0.75" strokeDasharray="3 9" opacity="0.45" />
+          <line
+            x1="-100"
+            y1="920"
+            x2="1540"
+            y2="-20"
+            stroke="url(#fadeLineA)"
+            strokeWidth="0.7"
+            opacity="0.5"
+          />
+          <line
+            x1="-100"
+            y1="960"
+            x2="1540"
+            y2="20"
+            stroke="url(#fadeLineA)"
+            strokeWidth="0.5"
+            strokeDasharray="4 10"
+            opacity="0.35"
+          />
+          <line
+            x1="-100"
+            y1="-40"
+            x2="1540"
+            y2="940"
+            stroke="url(#fadeLineB)"
+            strokeWidth="0.6"
+            opacity="0.35"
+          />
+          <path
+            d="M-120 520 C 360 390, 980 610, 1560 370"
+            stroke="url(#fadeLineA)"
+            strokeWidth="0.75"
+            strokeDasharray="3 9"
+            opacity="0.45"
+          />
         </svg>
 
         <svg className="absolute inset-0 h-full w-full opacity-[0.035] mix-blend-overlay">
